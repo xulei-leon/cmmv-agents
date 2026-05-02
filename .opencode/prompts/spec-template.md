@@ -79,7 +79,7 @@
 - [ ] 相关 ST 用例通过 (100%)
 - [ ] 代码已提交 Git
 - [ ] Review Passed
-- [ ] 测试报告已生成 (docs/05-Test/System-Test/results/M{n}-test-report.md)
+- [ ] 测试报告已生成 (test/results/M{n}-test-report.md)
 
 ---
 

@@ -30,9 +30,10 @@
    - `docs/03-Design/SAD.md` — 软件架构设计文档
    - `docs/03-Design/RTM.md` — 需求追踪矩阵
    - `test/st/*.test.*` — 系统测试用例
-   - `test/ut/*.test.*` — 单元测试用例
-   - `docs/05-Test/` — 测试文档与结果
-   - `docs/06-Launch/` — 部署与发布文档
+    - `test/ut/*.test.*` — 单元测试用例
+    - `test/results/` — 测试结果报告
+    - `docs/05-Test/` — 测试策略与设计文档
+    - `docs/06-Launch/` — 部署与发布文档
    - `src/` — 源代码目录
 
 2. 读取 `state.json`（如果存在），解析当前阶段。
@@ -231,7 +232,7 @@
 │  5. 所有 UT 通过? ──否──→ 修复 Bug → 回到 4  │
 │  6. 运行 ST → npm run test:st                │
 │  7. 所有 ST 通过? ──否──→ 修复 Bug → 回到 4  │
-│  8. 生成里程碑测试报告 → docs/05-Test/System-Test/results/ │
+│  8. 生成里程碑测试报告 → test/results/                   │
 │  9. 提交 Git Commit                          │
 │ 10. 评审门 → 等待用户 Review                 │
 │ 11. Review 通过 → 进入 M(n+1)                │
@@ -290,7 +291,7 @@ git commit -m "docs: 更新 {文件名} v{new_version}"
 
 ### 3.5 里程碑测试报告
 
-每个里程碑完成后，生成 `docs/05-Test/System-Test/results/M{n}-test-report.md`：
+每个里程碑完成后，生成 `test/results/M{n}-test-report.md`：
 
 ```markdown
 # M{n} 测试报告
@@ -327,7 +328,8 @@ git commit -m "docs: 更新 {文件名} v{new_version}"
 > - [ ] 构建成功
 > - [ ] CHANGELOG.md 已更新
 > - [ ] Git Tag 已创建
-> - [ ] docs/05-Test/ 测试结果齐全
+> - [ ] docs/05-Test/ 测试策略文档齐全
+> - [ ] test/results/ 测试结果齐全
 > - [ ] docs/06-Launch/ 构建产物齐全
 >
 > 项目已就绪，可以部署到生产环境。
@@ -356,7 +358,7 @@ git commit -m "docs: 更新 {文件名} v{new_version}"
 | 里程碑规格 | docs/02-Requirement/User-Story/M{n}-{name}.md | docs/02-Requirement/User-Story/M1-user-auth.md |
 | 系统测试 | test/st/st-{id}.test.{ext} | test/st/st-001.test.ts |
 | 单元测试 | test/ut/m{n}-us{yy}.test.{ext} | test/ut/m1-us01.test.ts |
-| 测试报告 | docs/05-Test/System-Test/results/M{n}-test-report.md | — |
+| 测试报告 | test/results/M{n}-test-report.md | — |
 | 构建报告 | docs/06-Launch/build-report.md | — |
 
 ### 错误恢复

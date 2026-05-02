@@ -59,12 +59,10 @@ cmd_init() {
     "$target/docs/02-Requirement/User-Story"
     "$target/docs/03-Design"
     "$target/docs/04-Develop"
-    "$target/docs/05-Test/Unit-Test/case"
-    "$target/docs/05-Test/System-Test/case"
-    "$target/docs/05-Test/System-Test/results"
-    "$target/docs/06-Launch"
+    "$target/docs/05-Test"
     "$target/test/st"
     "$target/test/ut"
+    "$target/test/results"
     "$target/src"
   )
   for dir in "${dirs[@]}"; do
@@ -113,7 +111,14 @@ cmd_init() {
   if [ ! -f "$target/docs/03-Design/RTM.md" ]; then
     cp "$SCRIPT_DIR/docs/03-Design/RTM.md" "$target/docs/03-Design/"
   fi
+  if [ ! -f "$target/docs/05-Test/test-strategy.md" ]; then
+    cp "$SCRIPT_DIR/docs/05-Test/test-strategy.md" "$target/docs/05-Test/"
+  fi
+  if [ ! -f "$target/docs/05-Test/test-design.md" ]; then
+    cp "$SCRIPT_DIR/docs/05-Test/test-design.md" "$target/docs/05-Test/"
+  fi
   echo "  ✓ 复制: docs/ 生命周期文档模板"
+  echo "  ✓ 创建: test/results/"
 
   # 复制 workflow-tools.ts (可选)
   if [ ! -f "$target/workflow-tools.ts" ]; then
@@ -203,6 +208,8 @@ cmd_status() {
     "docs/02-Requirement/User-Story/M0-architecture.md"
     "docs/03-Design/SAD.md"
     "docs/03-Design/RTM.md"
+    "docs/05-Test/test-strategy.md"
+    "docs/05-Test/test-design.md"
     "state.json"
     "workflow-tools.ts"
   )
