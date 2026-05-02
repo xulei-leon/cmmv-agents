@@ -83,15 +83,14 @@ cmmv-agents/
 │   │   └── RTM.md                        # 需求追踪矩阵模板
 │   ├── 04-Develop/                       # 源代码目录占位
 │   ├── 05-Test/
-│   │   ├── Unit-Test/case/               # 单元测试用例
-│   │   └── System-Test/
-│   │       ├── case/                     # 系统测试用例
-│   │       └── results/                  # 测试结果报告
+│   │   ├── test-strategy.md              # 测试策略文档
+│   │   └── test-design.md                # 测试设计方案
 │   └── 06-Launch/                        # 构建/发布文档占位
 │
 └── test/
     ├── st/                               # 系统测试代码（可执行）
-    └── ut/                               # 单元测试代码（可执行）
+    ├── ut/                               # 单元测试代码（可执行）
+    └── results/                          # 测试结果报告
 ```
 
 ---
