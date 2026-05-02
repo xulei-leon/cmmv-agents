@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "cmmv-dev": {
+      "description": "CMM V-Model & Agile Hybrid 开发专家 — 兼任系统分析师、架构师、程序员、QA和配置管理员。严格按4阶段流程推进：需求分析→设计→迭代开发→部署。",
+      "mode": "primary",
+      "prompt": "{file:.opencode/prompts/cmmv-agent.md}",
+      "temperature": 0.2,
+      "color": "#2563eb",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "list": "allow",
+        "bash": "allow",
+        "task": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "websearch": "allow",
+        "webfetch": "allow"
+      }
+    }
+  }
+}
