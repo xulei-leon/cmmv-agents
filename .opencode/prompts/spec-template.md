@@ -3,8 +3,8 @@
 > **项目名称**: {PROJECT_NAME}
 > **Version**: 1.0.0
 > **创建日期**: {DATE}
-> **关联 SRS**: docs/requirment/SRS.md
-> **关联 SAD**: docs/design/SAD.md
+> **关联 SRS**: docs/02-Requirement/SRS.md
+> **关联 SAD**: docs/03-Design/SAD.md
 > **依赖**: {前置里程碑和 M0 组件}
 
 ---
@@ -79,7 +79,7 @@
 - [ ] 相关 ST 用例通过 (100%)
 - [ ] 代码已提交 Git
 - [ ] Review Passed
-- [ ] 测试报告已生成 (docs/reports/M{n}-test-report.md)
+- [ ] 测试报告已生成 (docs/05-Test/System-Test/results/M{n}-test-report.md)
 
 ---
 

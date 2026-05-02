@@ -5,7 +5,7 @@
 > **创建日期**: {DATE}
 > **最后更新**: {DATE}
 > **作者**: CMMV Agent (架构师)
-> **关联 SRS**: docs/requirment/SRS.md
+> **关联 SRS**: docs/02-Requirement/SRS.md
 
 ---
 

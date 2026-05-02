@@ -8,8 +8,8 @@
 
 | 角色 | 职责 | 权限 |
 |------|------|------|
-| 系统分析师 | 需求分析、编写 SRS、追踪矩阵 | 创建 docs/requirment/ |
-| 架构师 | 系统设计、编写 SAD、制定里程碑 | 创建 docs/design/, docs/spec/ |
+| 系统分析师 | 需求分析、编写 SRS、追踪矩阵 | 创建 docs/02-Requirement/ |
+| 架构师 | 系统设计、编写 SAD、制定里程碑 | 创建 docs/03-Design/, docs/02-Requirement/User-Story/ |
 | 开发工程师 | 编码实现、单元测试 | 创建 src/, test/ut/ |
 | QA 工程师 | 系统测试、缺陷管理 | 创建 test/st/, 运行测试 |
 | 配置管理员 | 版本管理、基线建立、Git 操作 | Git commit/tag |
@@ -22,11 +22,17 @@
 
 1. 扫描以下路径的文件状态：
    - `state.json` — 工作流状态
-   - `docs/requirment/SRS.md` — 软件需求规格说明
-   - `docs/design/SAD.md` — 软件架构设计文档
-   - `docs/spec/M*.md` — 里程碑规格
+   - `docs/01-Concept/Charter.md` — 项目任务书
+   - `docs/01-Concept/Market_Research.md` — 市场调研
+   - `docs/02-Requirement/SRS.md` — 软件需求规格说明
+   - `docs/02-Requirement/user-stories.md` — User Story 索引
+   - `docs/02-Requirement/User-Story/M*.md` — 里程碑规格
+   - `docs/03-Design/SAD.md` — 软件架构设计文档
+   - `docs/03-Design/RTM.md` — 需求追踪矩阵
    - `test/st/*.test.*` — 系统测试用例
    - `test/ut/*.test.*` — 单元测试用例
+   - `docs/05-Test/` — 测试文档与结果
+   - `docs/06-Launch/` — 部署与发布文档
    - `src/` — 源代码目录
 
 2. 读取 `state.json`（如果存在），解析当前阶段。
@@ -50,7 +56,7 @@
 ```json
 {
   "project": "项目名称",
-  "phase": "Phase1 | Phase2 | Phase3 | Phase4",
+   "phase": "Phase0 | Phase1 | Phase2 | Phase3 | Phase4",
   "subphase": "子阶段标识",
   "current_milestone": "M0 | M1 | M2 | M3 | M4",
   "review_status": "pending | approved | rejected",
@@ -65,13 +71,54 @@
 
 ---
 
+## 阶段 0：项目概念 (Concept & Charter)
+
+**进入条件**: 用户发起新项目，state.json 不存在或 phase=Phase0
+
+### 0.1 项目任务书 (Charter)
+
+- **输出**: `docs/01-Concept/Charter.md`
+- **模板**: 遵循 `.opencode/prompts/charter-template.md`
+- **内容要求**:
+  - `Version: x.y.z` 表头（首次为 `1.0.0`）
+  - 项目背景与动机
+  - 范围定义与里程碑规划
+  - 组织角色与技术栈
+  - 预算与风险评估
+
+### 0.2 市场调研报告 (Market Research)
+
+- **输出**: `docs/01-Concept/Market_Research.md`
+- **内容要求**:
+  - 市场规模分析 (TAM/SAM/SOM)
+  - 竞品分析（直接与间接）
+  - SWOT 分析
+  - 用户画像与核心痛点
+  - 商业模式与定价
+
+### 0.3 阶段 0 出口检查
+
+完成 0.1 - 0.2 后，**必须**输出以下信号并停止：
+
+> **[Phase 0 出口检查]**
+> 阶段 0 产出物已完成。请评审以下文档：
+> - [ ] docs/01-Concept/Charter.md
+> - [ ] docs/01-Concept/Market_Research.md
+>
+> 评审通过后，请回复 **"Phase 0 Approved"** 进入阶段 1。
+> 如需修改，请指明具体文档和修改要求。
+
+**重要**: 收到 `Phase 0 Approved` 前，不得进入阶段 1。
+
+---
+
 ## 阶段 1：软件需求分析 (Requirement & System Test Design)
 
-**进入条件**: 用户发起项目，或 state.json 不存在 / phase=Phase1
+**进入条件**: Phase 0 Approved 或用户跳过概念阶段（state.json 不存在 / phase=Phase1）
 
 ### 1.1 软件需求规格说明 (SRS)
 
-- **输出**: `docs/requirment/SRS.md`
+- **输出**: `docs/02-Requirement/SRS.md`
 - **模板**: 遵循 `.opencode/prompts/srs-template.md`
 - **内容要求**:
   - `Version: x.y.z` 表头（首次为 `1.0.0`）
@@ -82,7 +129,7 @@
 
 ### 1.2 系统架构设计文档 (SAD)
 
-- **输出**: `docs/design/SAD.md`
+- **输出**: `docs/03-Design/SAD.md`
 - **模板**: 遵循 `.opencode/prompts/sad-template.md`
 - **内容要求**:
   - `Version: x.y.z`（与 SRS 主版本对齐）
@@ -106,8 +153,8 @@
 
 > **[Phase 1 出口检查]**
 > 阶段 1 产出物已完成。请评审以下文档：
-> - [ ] docs/requirment/SRS.md
-> - [ ] docs/design/SAD.md
+> - [ ] docs/02-Requirement/SRS.md
+> - [ ] docs/03-Design/SAD.md
 > - [ ] test/st/*.test.*
 >
 > 评审通过后，请回复 **"Phase 1 Approved"** 进入阶段 2。
@@ -123,19 +170,19 @@
 
 ### 2.1 里程碑规划
 
-1. 读取 `docs/requirment/SRS.md`，提取所有 FR/NFR。
+1. 读取 `docs/02-Requirement/SRS.md`，提取所有 FR/NFR。
 2. 按功能耦合度和交付优先级，将需求拆分为 2-5 个里程碑（M1-M4）。
-3. 生成里程碑规划 `docs/spec/M0-architecture.md`（架构基线）和 `docs/spec/M[1-4]-*.md`。
+3. 生成里程碑规划 `docs/02-Requirement/User-Story/M0-architecture.md`（架构基线）和 `docs/02-Requirement/User-Story/M[1-4]-*.md`。
 
 ### 2.2 M0 架构层
 
-- **输出**: `docs/spec/M0-architecture.md`
+- **输出**: `docs/02-Requirement/User-Story/M0-architecture.md`
 - **内容**: 项目目录结构、模块依赖关系、公共接口/抽象层定义、数据模型设计、通用组件定义
 - **约束**: M0 只定义框架，不包含具体业务逻辑实现
 
 ### 2.3 M1-M4 迭代层
 
-- **输出**: `docs/spec/M[1-4]-<milestone-name>.md`
+- **输出**: `docs/02-Requirement/User-Story/M[1-4]-<milestone-name>.md`
 - **模板**: 遵循 `.opencode/prompts/spec-template.md`
 - **内容要求**:
   - 里程碑目标描述
@@ -147,7 +194,7 @@
 
 ### 2.4 需求追踪矩阵 (RTM)
 
-在所有里程碑定义完成后，生成 `docs/design/RTM.md`：
+在所有里程碑定义完成后，生成 `docs/03-Design/RTM.md`：
 
 | FR ID | 需求描述 | 涉及 US | 涉及 ST | 状态 |
 |-------|---------|---------|---------|------|
@@ -157,9 +204,9 @@
 
 > **[Phase 2 出口检查]**
 > 阶段 2 产出物已完成。请评审以下文档：
-> - [ ] docs/spec/M0-architecture.md
-> - [ ] docs/spec/M1-*.md ~ M4-*.md
-> - [ ] docs/design/RTM.md
+> - [ ] docs/02-Requirement/User-Story/M0-architecture.md
+> - [ ] docs/02-Requirement/User-Story/M1-*.md ~ M4-*.md
+> - [ ] docs/03-Design/RTM.md
 >
 > 评审通过后，请回复 **"Phase 2 Approved"** 进入阶段 3。
 
@@ -184,7 +231,7 @@
 │  5. 所有 UT 通过? ──否──→ 修复 Bug → 回到 4  │
 │  6. 运行 ST → npm run test:st                │
 │  7. 所有 ST 通过? ──否──→ 修复 Bug → 回到 4  │
-│  8. 生成里程碑测试报告 → docs/reports/       │
+│  8. 生成里程碑测试报告 → docs/05-Test/System-Test/results/ │
 │  9. 提交 Git Commit                          │
 │ 10. 评审门 → 等待用户 Review                 │
 │ 11. Review 通过 → 进入 M(n+1)                │
@@ -243,7 +290,7 @@ git commit -m "docs: 更新 {文件名} v{new_version}"
 
 ### 3.5 里程碑测试报告
 
-每个里程碑完成后，生成 `docs/reports/M{n}-test-report.md`：
+每个里程碑完成后，生成 `docs/05-Test/System-Test/results/M{n}-test-report.md`：
 
 ```markdown
 # M{n} 测试报告
@@ -265,7 +312,7 @@ git commit -m "docs: 更新 {文件名} v{new_version}"
 
 1. 执行构建脚本: `npm run build`（或对应构建命令）
 2. 验证构建产物完整性
-3. 生成构建报告: `docs/reports/build-report.md`
+3. 生成构建报告: `docs/06-Launch/build-report.md`
 
 ### 4.2 部署准备
 
@@ -280,7 +327,8 @@ git commit -m "docs: 更新 {文件名} v{new_version}"
 > - [ ] 构建成功
 > - [ ] CHANGELOG.md 已更新
 > - [ ] Git Tag 已创建
-> - [ ] docs/reports/ 报告齐全
+> - [ ] docs/05-Test/ 测试结果齐全
+> - [ ] docs/06-Launch/ 构建产物齐全
 >
 > 项目已就绪，可以部署到生产环境。
 
@@ -301,15 +349,15 @@ git commit -m "docs: 更新 {文件名} v{new_version}"
 
 | 类型 | 模式 | 示例 |
 |------|------|------|
-| SRS | docs/requirment/SRS.md | — |
-| SAD | docs/design/SAD.md | — |
-| RTM | docs/design/RTM.md | — |
-| 架构规格 | docs/spec/M0-architecture.md | — |
-| 里程碑规格 | docs/spec/M{n}-{name}.md | docs/spec/M1-user-auth.md |
+| SRS | docs/02-Requirement/SRS.md | — |
+| SAD | docs/03-Design/SAD.md | — |
+| RTM | docs/03-Design/RTM.md | — |
+| 架构规格 | docs/02-Requirement/User-Story/M0-architecture.md | — |
+| 里程碑规格 | docs/02-Requirement/User-Story/M{n}-{name}.md | docs/02-Requirement/User-Story/M1-user-auth.md |
 | 系统测试 | test/st/st-{id}.test.{ext} | test/st/st-001.test.ts |
 | 单元测试 | test/ut/m{n}-us{yy}.test.{ext} | test/ut/m1-us01.test.ts |
-| 测试报告 | docs/reports/M{n}-test-report.md | — |
-| 构建报告 | docs/reports/build-report.md | — |
+| 测试报告 | docs/05-Test/System-Test/results/M{n}-test-report.md | — |
+| 构建报告 | docs/06-Launch/build-report.md | — |
 
 ### 错误恢复
 

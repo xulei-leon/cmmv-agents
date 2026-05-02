@@ -55,10 +55,14 @@ cmd_init() {
   local dirs=(
     "$target/.opencode/prompts"
     "$target/.opencode/agents"
-    "$target/docs/requirment"
-    "$target/docs/design"
-    "$target/docs/spec"
-    "$target/docs/reports"
+    "$target/docs/01-Concept"
+    "$target/docs/02-Requirement/User-Story"
+    "$target/docs/03-Design"
+    "$target/docs/04-Develop"
+    "$target/docs/05-Test/Unit-Test/case"
+    "$target/docs/05-Test/System-Test/case"
+    "$target/docs/05-Test/System-Test/results"
+    "$target/docs/06-Launch"
     "$target/test/st"
     "$target/test/ut"
     "$target/src"
@@ -89,6 +93,27 @@ cmd_init() {
     cp "$SCRIPT_DIR/state.json" "$target/"
     echo "  ✓ 复制: state.json (模板)"
   fi
+
+  # 复制 docs 生命周期模板
+  if [ ! -f "$target/docs/01-Concept/Charter.md" ]; then
+    cp "$SCRIPT_DIR/docs/01-Concept/Charter.md" "$target/docs/01-Concept/"
+  fi
+  if [ ! -f "$target/docs/01-Concept/Market_Research.md" ]; then
+    cp "$SCRIPT_DIR/docs/01-Concept/Market_Research.md" "$target/docs/01-Concept/"
+  fi
+  if [ ! -f "$target/docs/02-Requirement/SRS.md" ]; then
+    cp "$SCRIPT_DIR/docs/02-Requirement/SRS.md" "$target/docs/02-Requirement/"
+  fi
+  if [ ! -f "$target/docs/02-Requirement/user-stories.md" ]; then
+    cp "$SCRIPT_DIR/docs/02-Requirement/user-stories.md" "$target/docs/02-Requirement/"
+  fi
+  if [ ! -f "$target/docs/03-Design/SAD.md" ]; then
+    cp "$SCRIPT_DIR/docs/03-Design/SAD.md" "$target/docs/03-Design/"
+  fi
+  if [ ! -f "$target/docs/03-Design/RTM.md" ]; then
+    cp "$SCRIPT_DIR/docs/03-Design/RTM.md" "$target/docs/03-Design/"
+  fi
+  echo "  ✓ 复制: docs/ 生命周期文档模板"
 
   # 复制 workflow-tools.ts (可选)
   if [ ! -f "$target/workflow-tools.ts" ]; then
@@ -171,6 +196,13 @@ cmd_status() {
     ".opencode/prompts/sad-template.md"
     ".opencode/prompts/st-template.md"
     ".opencode/prompts/spec-template.md"
+    "docs/01-Concept/Charter.md"
+    "docs/01-Concept/Market_Research.md"
+    "docs/02-Requirement/SRS.md"
+    "docs/02-Requirement/user-stories.md"
+    "docs/02-Requirement/User-Story/M0-architecture.md"
+    "docs/03-Design/SAD.md"
+    "docs/03-Design/RTM.md"
     "state.json"
     "workflow-tools.ts"
   )

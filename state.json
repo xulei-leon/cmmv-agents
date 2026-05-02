@@ -1,7 +1,7 @@
 {
   "project": "未初始化",
-  "phase": "Phase1",
-  "subphase": "1.1-requirement-analysis",
+  "phase": "Phase0",
+  "subphase": "0.1-concept-charter",
   "current_milestone": "N/A",
   "review_status": "pending",
   "version": "1.0.0",
